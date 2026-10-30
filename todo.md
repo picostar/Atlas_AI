@@ -25,6 +25,19 @@ These are required in every ATLAS installation. None exist yet.
 - [ ] **Expand MRD/PRD/ESD templates with examples** -- Fill in at least one complete fictional example per template. Show mapping to CGR rules.
 - [ ] **Add "Extending atlas_ai" section to README.md** -- Explain how to create custom skills, organize by tier, contribute back.
 
+## P2b -- High: Team Development Support
+
+The kit assumes one person plus one agent. Nothing breaks with a team, but nothing helps a team either. These items add shared-state support so several people can work one project in GitHub with atlas_ai. All checks must be prompt-first and work on Windows, Mac, and Linux. No native scripts as the only path.
+
+- [ ] **Add `Owner:` field to DT and RDT entries** -- Update the heading or body format in ATLAS.md, the devcycle.md scaffold, and the devcycle-management skill. Teach the startup check-in to compare `git config user.name` against the owner and warn when a DT belongs to someone else.
+- [ ] **Add shared-doc editing rules to ATLAS.md** -- In the Git And GitHub section: a DT branch deletes only its own DT block, appends only its own retro block, never touches status.md, and rebases on main before push. When more than one contributor is active, merge per DT rather than per cycle.
+- [ ] **Ship a pull request template** -- Add `.github/pull_request_template.md` carrying the Definition of Done checklist: DT id, Smoketest result, UAT handoff or non-UAT note, retro entry. Register it as an optional component in `.atlas/install-manifest.json`.
+- [ ] **Add a Devcycle Integrity section to atlas_validate.md** -- Every DT and RDT has Owner, Smoketest, and UAT; no DONE markers, checkboxes, or strikethroughs; retro entries follow the entry format; only the current user's DT block was removed on this branch. Startup, closeout, and PR review reference this one section. `atlas-validate.ps1` may mirror it but is never the only path.
+- [ ] **Document GitHub-native enforcement** -- Branch protection, required review, PR template, and CODEOWNERS on `docs/agile/`. Add setup guidance under `docs/reference/`. Optionally describe a prompt-driven agent action for PR review that applies atlas_validate.md, with no shipped script.
+- [ ] **Make closeout and realign prompts team-aware** -- Closeout confirms the DT being closed belongs to the current user and no other owner's DT block was removed. Realign flags DTs that have an owner but no branch or PR after a set number of days.
+- [ ] **Add solo-or-team question to the newproject questionnaire** -- If team, install the PR template, CODEOWNERS stub, and GitHub enforcement guidance. Record the answer in `.atlas/setup.json`.
+- [ ] **Reduce retro.md contention (deferred)** -- Append-only, dated, per-person blocks first. Evaluate an optional `docs/agile/retro/YYYY-MM.md` layout only if conflicts remain after the items above land.
+
 ## P3 -- Medium: Create Tier 2 Stack Skills
 
 These accelerate delivery once Tier 1 is solid.
