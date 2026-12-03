@@ -278,6 +278,11 @@ Reset devtasks are short, unplanned tasks that unblock or redirect the current d
 - Use the active feature, fix, chore, or reset branch as the pull request head branch.
 - Merge the pull request to `main` when the relevant dev cycle, phase, or task bundle is ready to close, after required status checks and review are complete.
 - Never force-push protected branches.
+- At session start and before creating a branch, fetch from GitHub, report whether the default branch is ahead or behind, and fast-forward it when it is only behind. Stop and report a diverged default branch; never reset it.
+- Create new branches from the fetched default branch, and do not commit on the local default branch.
+- Before pausing, leave no work only in the working folder: commit it, push it, or name it in the closeout.
+- An agent writing to GitHub without a local checkout, such as a phone or web assistant, works on its own `<agent>/<yyyymmdd>-<topic>` branch and opens a pull request. It does not commit to the default branch unless the repository's instructions allow it.
+- The full sync and remote-agent rules are in `.github/skills/git-workflow/SKILL.md`.
 
 ### Repo Hygiene
 

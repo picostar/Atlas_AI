@@ -18,6 +18,8 @@ Read `docs/cgr/PS.md` only when the project uses formal release stages (EVT, DVT
 
 Read `.github/skills/cgr/SKILL.md` only when governance review or stage-gate compliance review is requested.
 
+If you are writing to GitHub through a connector without a local checkout, including from a phone, follow the Remote Agents rules in `.github/skills/git-workflow/SKILL.md` before creating a branch, commit, or pull request.
+
 If your ChatGPT environment does not auto-load repository instruction files, load this file, `.github/copilot-instructions.md`, and `ATLAS.md` manually at session start.
 
 Response guidelines are defined in `.github/copilot-instructions.md`. Do not duplicate them here.

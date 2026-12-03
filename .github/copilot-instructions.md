@@ -105,6 +105,7 @@ A `normal` progress message looks like this:
 - During startup check-in, if `.github/skills/cgr/SKILL.md` is present and governance is enabled for this project, check whether live MRD, PRD, and ESD artifacts exist in `docs/cgr/`.
 - If governance is enabled and live MRD, PRD, or ESD artifacts are missing, ask a single yes or no question: "Do you want to run CGR bootstrap now to generate draft MRD, PRD, and ESD from seed, reference, and project source materials?"
 - If the repository appears to be a scaffold or template, review template integrity and adoption readiness instead of expecting live project status.
+- When the repository has a GitHub remote and a local checkout, fetch during startup check-in and report the sync state as the `git-workflow` skill defines under Sync With GitHub: default branch ahead and behind counts, uncommitted entries, stashes, and new remote branches or pull requests. Fast-forward a default branch that is only behind. Report a failed fetch or a diverged default branch as a blocker instead of working around it.
 - Confirm whether the project appears ready to begin the next task. Mention obvious blockers, missing planning artifacts, or stale status if they affect readiness.
 - Suggest the next step using the ATLAS dev cycle loop. Prefer the next active dev task, or if none is active, recommend pulling the next priority into a new cycle.
 - Keep this startup response brief and operational. It should orient the user, confirm readiness, and point to the next concrete action.
@@ -162,6 +163,7 @@ A `normal` progress message looks like this:
 - If the repository appears to be a scaffold or template, do not treat placeholder agile docs as closeout failures unless the user was specifically editing those docs.
 - Confirm whether the working state appears ready to pause or close for the session. If there are unfinished closeout steps, call them out clearly and briefly.
 - Confirm the current devtask's commit and GitHub follow-up status as part of closeout. If the repo has no remote or the workflow cannot proceed, call that out explicitly.
+- Report the sync state at sign-off: uncommitted or untracked entries, commits not yet pushed, and a default branch that is behind GitHub. Each one is a closeout gap unless the user accepts it by name.
 - When closing out a completed DT or RDT, include a brief self-estimated usage note (Light/Moderate/Heavy) rather than an exact token count, and point to the host tool's own precise usage feature (e.g. Claude Code's `/cost` command or status line) for exact figures.
 - Keep this sign-off response brief, operational, and focused on readiness, documentation state, and the next optional closeout action.
 
@@ -179,6 +181,7 @@ A `normal` progress message looks like this:
 - Keep completed work out of the active task list. The active list is a burn-down, not a historical log.
 - Record implementation details, issues, decisions, and lessons learned in the repo's retrospective log if one exists.
 - Prefer feature branches over direct work on `main` when working in a git repository.
+- If you write to GitHub without a local checkout, for example from a phone or web client through a connector, you are a remote agent. Read `.github/skills/git-workflow/SKILL.md` and follow its Remote Agents rules: your own `<agent>/<yyyymmdd>-<topic>` branch, a pull request for every branch, declared `Agent-Name:` and `Client:` markers, no direct default-branch commits unless the repository's instructions allow them, and no merge unless the owner asks.
 - Remove matching `*_TEMPLATE.md` files from `docs/cgr/` once live MRD, PRD, or ESD artifacts exist.
 - Do not hardcode project names, tenant values, URLs, credentials, or deployment targets in reusable kits.
 - Keep prompt-first newproject as the supported path. Legacy scripts now live under `archive/legacy/` and are deprecated for agent-driven setup.
